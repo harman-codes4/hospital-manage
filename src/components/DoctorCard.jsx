@@ -2,32 +2,41 @@ import { Link } from 'react-router-dom'
 import './DoctorCard.css'
 
 const DoctorCard = ({ doctor }) => {
+  const { id, name, specialization, experience, availability, rating, schedule, image } = doctor
+  const isAvailable = availability === 'Available'
+
   return (
-    <div className="doctor-card">
+    <article className="doctor-card">
       <div className="doctor-image">
-        <img src={doctor.image} alt={doctor.name} />
-        <span className={`status-badge ${doctor.availability === 'Available' ? 'available' : 'unavailable'}`}>
-          {doctor.availability}
+        <img src={image} alt={`${name}, ${specialization}`} loading="lazy" />
+        <span className={`status-badge ${isAvailable ? 'available' : 'unavailable'}`}>
+          {availability}
         </span>
       </div>
       <div className="doctor-info">
-        <h3>{doctor.name}</h3>
-        <p className="specialization">{doctor.specialization}</p>
+        <h3>{name}</h3>
+        <p className="specialization">{specialization}</p>
         <div className="doctor-meta">
-          <span>⏱️ {doctor.experience}</span>
-          <span>⭐ {doctor.rating}</span>
+          <span>⏱️ {experience}</span>
+          <span>⭐ {rating}</span>
         </div>
-        <p className="doctor-schedule">{doctor.schedule}</p>
+        <p className="doctor-schedule">{schedule}</p>
         <div className="doctor-actions">
-          <Link to={`/appointment?doctor=${encodeURIComponent(doctor.name)}`} className="btn btn-primary btn-sm">
+          <Link
+            to={`/appointment?doctor=${encodeURIComponent(name)}`}
+            className="btn btn-primary btn-sm"
+          >
             Book Now
           </Link>
-          <Link to={`/doctors`} className="btn btn-secondary btn-sm">
+          <Link
+            to={`/doctors/${id}`}
+            className="btn btn-secondary btn-sm"
+          >
             View Profile
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 

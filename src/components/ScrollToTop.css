@@ -25,4 +25,7 @@
   transform: translateY(0);
 }
 
-
+.scroll-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0, 119, 182, 0.4);
+}

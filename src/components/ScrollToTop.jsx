@@ -17,7 +17,12 @@ const ScrollToTop = () => {
   }
 
   return (
-    <button className={`scroll-to-top ${visible ? 'visible' : ''}`} onClick={scrollToTop}>
+    <button
+      type="button"
+      className={`scroll-to-top ${visible ? 'visible' : ''}`}
+      onClick={scrollToTop}
+      aria-label="Scroll back to top"
+    >
       ↑
     </button>
   )

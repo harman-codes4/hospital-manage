@@ -38,7 +38,10 @@
   transition: var(--transition);
 }
 
-
+.contact-card:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow-hover);
+}
 
 .cc-icon {
   font-size: 1.8rem;
